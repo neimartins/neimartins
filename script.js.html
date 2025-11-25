@@ -1,0 +1,55 @@
+// Simple language toggle (placeholder copy). Extend with real translations when ready.
+const textPT = {
+  heroTitle: 'Engenheiro Mecânico | PMP | AWP | BIM Specialist (em formação)',
+  heroSubtitle:
+    '15+ anos em planejamento, orçamentação e gestão de projetos industriais (EPC, manutenção, paradas). Experiência com PETROBRAS, VALE, Braskem, Dow Chemical, Eneva e Transpetro. Projetos internacionais (Venezuela, Holanda, Panamá, China). Em processo de certificação BIM Foundation e UNI 11337-7.',
+  download: 'Download CV (PDF)',
+  viewPortfolio: 'Ver portfólio',
+  contato: 'Contato',
+};
+const textEN = {
+  heroTitle: 'Mechanical Engineer | PMP | AWP | BIM Specialist (in training)',
+  heroSubtitle:
+    '15+ years in planning, budgeting, and managing industrial projects (EPC, maintenance, turnarounds). Experience with PETROBRAS, VALE, Braskem, Dow Chemical, Eneva, Transpetro. International projects (Venezuela, Netherlands, Panama, China). Pursuing BIM Foundation and UNI 11337-7.',
+  download: 'Download CV (PDF)',
+  viewPortfolio: 'View portfolio',
+  contato: 'Contact',
+};
+const textIT = {
+  heroTitle: 'Ingegnere Meccanico | PMP | AWP | BIM Specialist (in formazione)',
+  heroSubtitle:
+    'Oltre 15 anni in pianificazione, budgeting e gestione di progetti industriali (EPC, manutenzione, fermate impianto). Esperienza con PETROBRAS, VALE, Braskem, Dow Chemical, Eneva e Transpetro. Progetti internazionali (Venezuela, Paesi Bassi, Panamá, Cina). In percorso di certificazione BIM Foundation e UNI 11337-7.',
+  download: 'Scarica CV (PDF)',
+  viewPortfolio: 'Vedi portfolio',
+  contato: 'Contatti',
+};
+
+function setLang(copy) {
+  // Example: only changes hero section labels for demo
+  const titleEl = document.querySelector('.title');
+  const subtitleEl = document.querySelector('.subtitle');
+  const btns = document.querySelectorAll('.cta-group .btn');
+  const contatoH2 = document.querySelector('#contato h2');
+
+  if (titleEl && copy.heroTitle) titleEl.textContent = copy.heroTitle;
+  if (subtitleEl && copy.heroSubtitle) subtitleEl.textContent = copy.heroSubtitle;
+  if (btns[0] && copy.download) btns[0].textContent = copy.download;
+  if (btns[1] && copy.viewPortfolio) btns[1].textContent = copy.viewPortfolio;
+  if (contatoH2 && copy.contato) contatoH2.textContent = copy.contato;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Year in footer
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  // Language buttons
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lang = btn.getAttribute('data-lang');
+      if (lang === 'pt') setLang(textPT);
+      if (lang === 'en') setLang(textEN);
+      if (lang === 'it') setLang(textIT);
+    });
+  });
+});
